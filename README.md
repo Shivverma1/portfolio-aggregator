@@ -36,11 +36,11 @@ docker compose up --build
 Wait for the backend to print `Uvicorn running on http://0.0.0.0:8000` (about
 1–7 minutes the first time, then ~10 seconds on subsequent runs), then open:
 
-> 🖥️ **Dashboard** → **http://localhost:5173**
+> **Dashboard** → **http://localhost:5173**
 >
-> 📚 **Swagger API docs** → **http://localhost:8000/docs**
+> **Swagger API docs** → **http://localhost:8000/docs**
 >
-> ❤️ **Health check** → **http://localhost:8000/health**
+> **Health check** → **http://localhost:8000/health**
 
 To stop:
 

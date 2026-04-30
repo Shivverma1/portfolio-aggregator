@@ -41,16 +41,19 @@ const ALLOCATION_COLOURS: Record<string, string> = {
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("overview");
-  const [email, setEmail] = useState<string>("");
+  // null  = not yet initialised (waiting for the users list)
+  // ""    = user explicitly picked "All users (aggregated)"
+  // other = a specific user email
+  const [email, setEmail] = useState<string | null>(null);
 
   const usersQ = useQuery({ queryKey: ["users"], queryFn: api.users });
 
-  // Default the picker to the first user so the holdings/transactions tables
-  // render one clean portfolio. The "All users" option is still available
-  // for verification — it intentionally shows N copies of any shared fund
-  // because each user's holding is its own row.
+  // Default the picker to the first user *once*, on first load. After that the
+  // user is in control — distinguishing null (uninitialised) from "" (the
+  // explicit "All users" choice) prevents this effect from snapping the
+  // selection back every time someone picks the aggregated view.
   useEffect(() => {
-    if (!email && usersQ.data && usersQ.data.length > 0) {
+    if (email === null && usersQ.data && usersQ.data.length > 0) {
       setEmail(usersQ.data[0]);
     }
   }, [usersQ.data, email]);
@@ -95,7 +98,7 @@ export default function App() {
         <div className="user-picker">
           <IconUser />
           <label htmlFor="user">User</label>
-          <select id="user" value={email} onChange={(e) => setEmail(e.target.value)}>
+          <select id="user" value={email ?? ""} onChange={(e) => setEmail(e.target.value)}>
             <option value="">All users (aggregated)</option>
             {(usersQ.data ?? []).map((u) => (
               <option key={u} value={u}>
